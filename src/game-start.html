@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SZOPERO — Uruchamianie gry</title>
+<title>SZOPERO — Uruchamianie pozycji</title>
 <style>
 *{box-sizing:border-box}
 body{
@@ -105,7 +105,7 @@ button:disabled{opacity:.4;cursor:wait;transform:none}
         <img src="../assets/icons/logo.png" alt="SZOPERO">
         <div>
             <div class="brand">SZOPERO</div>
-            <div class="subtitle">CENTRUM GIER I PROGRAMÓW</div>
+            <div class="subtitle">Launcher</div>
         </div>
     </header>
 
@@ -114,10 +114,10 @@ button:disabled{opacity:.4;cursor:wait;transform:none}
             <div class="placeholder">🎮</div>
         </div>
         <div>
-            <div class="category" id="category">BIBLIOTEKA GIER</div>
-            <h1 id="gameName">Przygotowywanie gry...</h1>
+            <div class="category" id="category">BIBLIOTEKA</div>
+            <h1 id="gameName">Przygotowywanie...</h1>
             <p class="description" id="description">
-                Przygotowujemy wybraną grę do uruchomienia.
+                Przygotowujemy wybraną pozycję do uruchomienia.
             </p>
             <div class="status">
                 PRZYGOTOWANIE <span id="percent">0%</span>
@@ -127,7 +127,7 @@ button:disabled{opacity:.4;cursor:wait;transform:none}
     </section>
 
     <footer>
-        <div class="footer-text">SZOPERO · WYBRANA GRA</div>
+        <div class="footer-text">SZOPERO · LAUNCHER</div>
         <button id="play" disabled>PRZYGOTOWYWANIE...</button>
     </footer>
 </main>
@@ -157,6 +157,60 @@ const games={
         category:"Autorskie",
         image:"assets/games/szopik-breaker.png",
         icon:"🧱"
+    },
+    "hexgl":{
+        image:"assets/games/playkovo-hexgl.webp",name:"HexGL",
+        description:"Wskocz do futurystycznego wyścigu i sprawdź swoje umiejętności!",
+        category:"Wyścigi",
+        icon:"🏎️"
+    },
+    "trains-io":{
+        image:"assets/games/playkovo-trains-io.webp",name:"Trains.io",
+        description:"Wyrusz w świat kolejowej rywalizacji!",
+        category:"Zręcznościowe",
+        icon:"🚂"
+    },
+    "snakecraft":{
+        image:"assets/games/playkovo-snakecraft.webp",name:"SnakeCraft",
+        description:"Rozwijaj swojego węża i odkrywaj świat gry!",
+        category:"Zręcznościowe",
+        icon:"🐍"
+    },
+    "hexa-spin":{
+        image:"assets/games/playkovo-hexa-spin.webp",name:"Hexa Spin",
+        description:"Sprawdź refleks i obracaj się w odpowiednim momencie!",
+        category:"Zręcznościowe",
+        icon:"🔷"
+    },
+    "twisty-io":{
+        image:"assets/games/playkovo-twisty-io.webp",name:"Twisty.io",
+        description:"Wciągająca zręcznościowa rozgrywka!",
+        category:"Zręcznościowe",
+        icon:"🌀"
+    },
+    "state-clash":{
+        image:"assets/games/playkovo-state-clash.webp",name:"State Clash: Conquer the Map",
+        description:"Przejmuj terytoria i zdobywaj kolejne obszary mapy!",
+        category:"Strategiczne",
+        icon:"🗺️"
+    },
+    "land-grab-3d":{
+        image:"assets/games/playkovo-land-grab-3d.webp",name:"Land Grab 3D",
+        description:"Zdobywaj teren i rozwijaj swoje terytorium!",
+        category:"Strategiczne",
+        icon:"🌍"
+    },
+    "radius-raid":{
+        image:"assets/games/playkovo-radius-raid.webp",name:"Radius Raid",
+        description:"Sprawdź refleks w dynamicznej grze zręcznościowej!",
+        category:"Zręcznościowe",
+        icon:"🎯"
+    },
+    "13-seconds":{
+        image:"assets/games/playkovo-13-seconds.webp",name:"13 Seconds",
+        description:"Masz tylko chwilę na reakcję. Sprawdź swoje umiejętności!",
+        category:"Zręcznościowe",
+        icon:"⏱️"
     }
 };
 
@@ -186,8 +240,8 @@ if(game){
         art.appendChild(placeholder);
     }
 }else{
-    document.getElementById("gameName").textContent="Nieznana gra";
-    document.getElementById("description").textContent="Nie udało się znaleźć wybranej gry.";
+    document.getElementById("gameName").textContent="Nieznana pozycja";
+    document.getElementById("description").textContent="Nie udało się znaleźć wybranej pozycji.";
 }
 
 let progress=0;
@@ -199,7 +253,7 @@ const timer=setInterval(()=>{
     if(progress>=100){
         clearInterval(timer);
         play.disabled=false;
-        play.textContent="GRAJ ▶";
+        play.textContent="URUCHOM ▶";
     }
 },100);
 
@@ -213,11 +267,10 @@ play.addEventListener("click",async()=>{
         await window.gameLauncher.startGame(id);
     }catch(error){
         play.disabled=false;
-        play.textContent="GRAJ ▶";
-        alert("Nie udało się uruchomić gry.");
+        play.textContent="URUCHOM ▶";
+        alert("Nie udało się uruchomić wybranej pozycji.");
     }
 });
 </script>
 </body>
 </html>
-

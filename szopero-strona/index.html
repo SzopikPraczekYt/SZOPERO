@@ -1,235 +1,240 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f5f7fb">
-<title>SZOPERO — Oficjalna strona</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7faf7">
+    <meta name="description" content="SZOPERO – jedno miejsce na gry, programy i narzędzia. Poznaj centrum aplikacji od SzopikPraczekYT.">
+    <title>SZOPERO – Twoje centrum aplikacji</title>
+    <link rel="icon" href="assets/logo.png">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="warning-banner" id="warning-banner">
-    <div class="warning-content">
-        <span class="warning-icon">!</span>
-        <span>
-            <strong>Ważna informacja:</strong>
-            Windows może wyświetlić ostrzeżenie podczas uruchamiania SZOPERO.
-            Pobieraj aplikację wyłącznie z oficjalnego źródła:
-            <a href="https://github.com/SzopikPraczekYt/SZOPERO"
-               target="_blank" rel="noopener noreferrer">repozytorium SZOPERO</a>.
-        </span>
-    </div>
-    <button class="warning-close" id="warning-close" aria-label="Zamknij">×</button>
-</div>
 
-<header class="top">
-  <a href="#start" class="brand">
-    <img src="assets/logo.png" alt="Logo SZOPERO">
-    <span>SZOPERO</span>
-  </a>
-  <nav id="nav">
-    <a href="#mozliwosci">Możliwości</a>
-    <a href="#biblioteka">Biblioteka</a>
-    <a href="#aktualizacje">Aktualizacje</a>
-    <a href="#pobierz" class="nav-button">Pobierz aplikację</a>
-  </nav>
-  <button class="menu-toggle" id="menuToggle">☰</button>
+<header class="header">
+    <div class="nav-container">
+        <a href="#" class="brand">
+            <img src="assets/logo.png" alt="SZOPERO">
+            <span>SZOPERO</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Otwórz menu">☰</button>
+
+        <nav class="nav" id="nav">
+            <a href="#o-aplikacji">O aplikacji</a>
+            <a href="#mozliwosci">Możliwości</a>
+            <a href="#projekt">Projekt</a>
+            <a href="https://github.com/SzopikPraczekYt/SZOPERO/releases" target="_blank" rel="noopener" class="nav-download">Pobierz SZOPERO</a>
+        </nav>
+    </div>
 </header>
 
 <main>
-<section class="hero" id="start">
-  <div class="hero-copy">
-    <div class="small-label"><span class="green-dot"></span> APLIKACJA KOMPUTEROWA</div>
-    <h1>Witaj w <span>SZOPERO.</span></h1>
-    <p class="hero-lead">Jedno miejsce. Wiele gier. Nieograniczone pomysły.</p>
-    <p class="hero-description">
-      Poznaj aplikację tworzoną przez SzopikPraczekYT.
-      Korzystaj z dostępnych gier, odkrywaj nowe funkcje
-      i obserwuj rozwój SZOPERO.
-    </p>
-    <div class="hero-buttons">
-      <a href="#pobierz" class="primary-button">Pobierz SZOPERO ↓</a>
-      <a href="#mozliwosci" class="secondary-button">Poznaj aplikację</a>
-    </div>
-    <div class="hero-info">Windows <span>•</span> Projekt autorski</div>
-  </div>
+    <section class="hero">
+        <div class="hero-content">
+            <div class="eyebrow"><span class="status-dot"></span> POZNAJ SZOPERO</div>
+            <h1>Wszystko, co lubisz.<br><span>W jednym miejscu.</span></h1>
+            <p class="hero-description">
+                SZOPERO to centrum aplikacji, które pomaga zebrać gry,
+                programy i przydatne narzędzia w jednym miejscu.
+                Uruchamiaj, odkrywaj i korzystaj po swojemu.
+            </p>
 
-  <div class="app-preview">
-    <div class="window-bar">
-      <div class="window-brand">
-        <img src="assets/logo.png" alt="">
-        <strong>SZOPERO</strong>
-      </div>
-      <div class="window-controls"><i></i><i></i><i></i></div>
-    </div>
-    <div class="app-layout">
-      <aside class="app-sidebar">
-        <div class="sidebar-caption">MENU</div>
-        <div class="side-link active"><span>⌂</span> Strona główna</div>
-        <div class="side-link"><span>▣</span> Moje gry</div>
-        <div class="side-link"><span>↻</span> Aktualizacje</div>
-        <div class="side-link"><span>ⓘ</span> O projekcie</div>
-        <div class="sidebar-bottom">
-          <span class="green-dot"></span> SZOPERO działa
-          <small>SzopikPraczekYT</small>
+            <div class="hero-buttons">
+                <a class="button button-primary" href="https://github.com/SzopikPraczekYt/SZOPERO/releases" target="_blank" rel="noopener">
+                    Pobierz SZOPERO <span>↗</span>
+                </a>
+                <a class="button button-secondary" href="#o-aplikacji">Poznaj aplikację</a>
+            </div>
+
+            <div class="hero-note">
+                <span>✦</span> Projekt tworzony przez SzopikPraczekYT
+            </div>
         </div>
-      </aside>
 
-      <div class="app-main">
-        <div class="app-topline">
-          <span>Twoje centrum gier</span>
-          <span class="version">v2.0.1</span>
+        <div class="hero-visual">
+            <div class="glow"></div>
+            <div class="app-window">
+                <div class="app-top">
+                    <div class="window-dots"><i></i><i></i><i></i></div>
+                    <span>Centrum SZOPERO</span>
+                    <div class="top-symbol">●</div>
+                </div>
+
+                <div class="app-body">
+                    <aside class="app-sidebar">
+                        <div class="sidebar-logo">
+                            <img src="assets/logo.png" alt="">
+                            <span>SZOPERO</span>
+                        </div>
+                        <div class="side-link active"><span>⌂</span> Strona główna</div>
+                        <div class="side-link"><span>▣</span> Biblioteka</div>
+                        <div class="side-link"><span>◈</span> Programy</div>
+                        <div class="side-link"><span>⚙</span> Ustawienia</div>
+                    </aside>
+
+                    <div class="app-main">
+                        <div class="app-welcome">
+                            <small>TWOJE CENTRUM</small>
+                            <h2>Witaj w SZOPERO!</h2>
+                            <p>Co dzisiaj chcesz uruchomić?</p>
+                        </div>
+
+                        <div class="preview-search">⌕ &nbsp; Znajdź coś dla siebie...</div>
+
+                        <div class="preview-label">TWOJA PRZESTRZEŃ</div>
+                        <div class="preview-cards">
+                            <div class="preview-card">
+                                <div class="preview-icon green">▣</div>
+                                <strong>Gry</strong>
+                                <small>Twoja biblioteka</small>
+                            </div>
+                            <div class="preview-card">
+                                <div class="preview-icon purple">⌘</div>
+                                <strong>Programy</strong>
+                                <small>Przydatne aplikacje</small>
+                            </div>
+                            <div class="preview-card">
+                                <div class="preview-icon orange">✦</div>
+                                <strong>Narzędzia</strong>
+                                <small>Wszystko pod ręką</small>
+                            </div>
+                        </div>
+
+                        <div class="preview-bottom">
+                            <span>Gotowy na nowe możliwości?</span>
+                            <b>→</b>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="floating-tag tag-one">✦ Wszystko pod ręką</div>
+            <div class="floating-tag tag-two">● Prosto i wygodnie</div>
         </div>
-        <div class="welcome-panel">
-          <div class="welcome-text">
-            <span>WŁASNY ŚWIAT GIER</span>
-            <h2>Witaj w SZOPERO.</h2>
-            <p>Jedno miejsce. Wiele gier.<br>Nieograniczone pomysły.</p>
-          </div>
-          <img src="assets/logo.png" alt="Logo SZOPERO">
+    </section>
+
+    <section class="intro section" id="o-aplikacji">
+        <div class="section-heading">
+            <span class="eyebrow">CZYM JEST SZOPERO?</span>
+            <h2>Więcej niż zwykły launcher.</h2>
+            <p>
+                To miejsce, w którym możesz mieć swoje ulubione aplikacje
+                zawsze pod ręką. Bez niepotrzebnego szukania i przeskakiwania
+                między różnymi miejscami.
+            </p>
         </div>
-        <div class="app-section-title">Co znajdziesz w aplikacji?</div>
-        <div class="app-tiles">
-          <div class="app-tile">
-            <span class="tile-icon purple">▣</span>
-            <strong>Biblioteka gier</strong>
-            <small>Dostępne gry</small>
-          </div>
-          <div class="app-tile">
-            <span class="tile-icon green">↻</span>
-            <strong>Aktualizacje</strong>
-            <small>Nowości i poprawki</small>
-          </div>
-          <div class="app-tile">
-            <span class="tile-icon orange">✦</span>
-            <strong>Nowe projekty</strong>
-            <small>Więcej możliwości</small>
-          </div>
+
+        <div class="intro-points">
+            <div class="intro-point">
+                <span class="point-icon">01</span>
+                <div>
+                    <h3>Jedno centrum</h3>
+                    <p>Gry i aplikacje zebrane w jednym, wygodnym miejscu.</p>
+                </div>
+            </div>
+            <div class="intro-point">
+                <span class="point-icon">02</span>
+                <div>
+                    <h3>Przejrzysty układ</h3>
+                    <p>Prosty interfejs, w którym łatwo się odnaleźć.</p>
+                </div>
+            </div>
+            <div class="intro-point">
+                <span class="point-icon">03</span>
+                <div>
+                    <h3>Projekt z pomysłem</h3>
+                    <p>Rozwijane centrum, które może zyskiwać kolejne możliwości.</p>
+                </div>
+            </div>
         </div>
-        <div class="app-bottom-note">
-          <span class="green-dot"></span> SZOPERO działa poprawnie
+    </section>
+
+    <section class="features section" id="mozliwosci">
+        <div class="section-heading centered">
+            <span class="eyebrow">MOŻLIWOŚCI</span>
+            <h2>Jedna aplikacja.<br><span>Wiele zastosowań.</span></h2>
+            <p>SZOPERO to przestrzeń na różne rodzaje aplikacji.</p>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section class="intro">
-  <span>POZNAJ SZOPERO</span>
-  <h2>Twoje centrum aplikacji.</h2>
-  <p>SZOPERO to nie tylko gry. To projekt, który będzie rozwijany o kolejne możliwości.</p>
-</section>
+        <div class="feature-grid">
+            <article class="feature-card">
+                <div class="feature-icon green">▣</div>
+                <span class="feature-label">ROZRYWKA</span>
+                <h3>Biblioteka gier</h3>
+                <p>Zbieraj swoje ulubione gry i uruchamiaj je z jednego miejsca.</p>
+                <div class="feature-decoration">GAME</div>
+            </article>
 
-<section class="features" id="mozliwosci">
-  <article class="feature">
-    <div class="feature-icon purple">🎮</div>
-    <h3>Biblioteka gier</h3>
-    <p>Uruchamiaj dostępne gry bezpośrednio z poziomu aplikacji.</p>
-    <span class="available">DOSTĘPNE</span>
-  </article>
-  <article class="feature">
-    <div class="feature-icon green">💻</div>
-    <h3>Programy</h3>
-    <p>W przyszłości SZOPERO może zostać rozszerzone o dodatkowe programy.</p>
-    <span class="planned">W PLANACH</span>
-  </article>
-  <article class="feature">
-    <div class="feature-icon orange">🧰</div>
-    <h3>Narzędzia</h3>
-    <p>Kolejne pomysły i przydatne funkcje w jednym miejscu.</p>
-    <span class="planned">W PLANACH</span>
-  </article>
-</section>
+            <article class="feature-card">
+                <div class="feature-icon purple">⌘</div>
+                <span class="feature-label">PRODUKTYWNOŚĆ</span>
+                <h3>Programy</h3>
+                <p>Miej wygodny dostęp do przydatnych programów i aplikacji.</p>
+                <div class="feature-decoration">APPS</div>
+            </article>
 
-<section class="library" id="biblioteka">
-  <div class="library-heading">
-    <span class="section-label">BIBLIOTEKA SZOPERO</span>
-    <h2>Co czeka na Ciebie?</h2>
-    <p>Przykładowe tytuły dostępne w bibliotece aplikacji.</p>
-  </div>
-  <div class="game-list">
-    <div class="game-row">
-      <div class="game-icon purple">🐾</div>
-      <div><strong>Szopik Klikacz</strong><small>Gra</small></div>
-      <span class="game-arrow">›</span>
-    </div>
-    <div class="game-row">
-      <div class="game-icon green">▦</div>
-      <div><strong>Szopik Breaker</strong><small>Gra</small></div>
-      <span class="game-arrow">›</span>
-    </div>
-    <div class="game-row">
-      <div class="game-icon orange">◇</div>
-      <div><strong>Geometry Dash Lite</strong><small>Gra</small></div>
-      <span class="game-arrow">›</span>
-    </div>
-  </div>
-</section>
+            <article class="feature-card">
+                <div class="feature-icon orange">✦</div>
+                <span class="feature-label">WYGODA</span>
+                <h3>Narzędzia</h3>
+                <p>Przestrzeń na funkcje, które ułatwiają codzienne korzystanie z komputera.</p>
+                <div class="feature-decoration">TOOLS</div>
+            </article>
+        </div>
+    </section>
 
-<section class="updates" id="aktualizacje">
-  <span class="section-label">DZIENNIK ZMIAN</span>
-  <h2>Aktualizacje SZOPERO</h2>
-  <div class="update-card">
-    <div class="update-version">2.0.1</div>
-    <div>
-      <strong>SZOPERO 2.0.1</strong>
-      <span class="release-label">WYDANIE</span>
-      <ul>
-        <li>Poprawiono formatowanie okna powitalnego.</li>
-        <li>Ulepszono obsługę informacji o aktualizacjach.</li>
-        <li>Poprawiono wyświetlanie informacji o wydaniu.</li>
-      </ul>
-    </div>
-  </div>
-</section>
+    <section class="about section" id="projekt">
+        <div class="about-card">
+            <div class="about-mark">
+                <img src="assets/logo.png" alt="Logo SZOPERO">
+            </div>
+            <div class="about-content">
+                <span class="eyebrow">OD SZOPIKPRACZEKYT</span>
+                <h2>Pomysł, który<br>zamienia się w projekt.</h2>
+                <p>
+                    SZOPERO powstaje z pasji do programowania i tworzenia
+                    własnych rozwiązań. To autorski projekt rozwijany przez
+                    SzopikPraczekYT.
+                </p>
+                <a class="text-link" href="https://github.com/SzopikPraczekYt/SZOPERO" target="_blank" rel="noopener">
+                    Zobacz projekt na GitHubie <span>↗</span>
+                </a>
+            </div>
+        </div>
+    </section>
 
-<section class="about">
-  <img src="assets/logo.png" alt="Logo SZOPERO">
-  <div>
-    <span class="section-label">O PROJEKCIE</span>
-    <h2>Tworzone przez SzopikPraczekYT.</h2>
-    <p>SZOPERO to autorska aplikacja komputerowa rozwijana w ramach projektu SzopikPraczekYT. Jej celem jest stworzenie wygodnego miejsca dla gier, a w przyszłości również programów i narzędzi.</p>
-    <a href="https://www.youtube.com/@szopikpraczekyt" target="_blank" rel="noopener noreferrer">Kanał YouTube →</a>
-  </div>
-</section>
-
-<section class="download" id="pobierz">
-  <div class="download-box">
-    <span class="section-label">DOŁĄCZ DO SZOPERO</span>
-    <h2>Wypróbuj SZOPERO.</h2>
-    <p>Pobierz aplikację z oficjalnego repozytorium projektu.</p>
-    <a class="primary-button" href="https://github.com/SzopikPraczekYt/SZOPERO/releases" target="_blank" rel="noopener noreferrer">Pobierz aplikację ↓</a>
-    <small>Windows · Oficjalne wydania GitHub</small>
-  </div>
-
-  <div class="warning">
-    <div class="warning-icon">ⓘ</div>
-    <div>
-      <strong>Ostrzeżenie systemu Windows</strong>
-      <p>Podczas pobierania lub uruchamiania SZOPERO Windows może wyświetlić ostrzeżenie Microsoft Defender SmartScreen. Może się tak zdarzyć, ponieważ aplikacja jest niezależnym projektem i nie ma jeszcze szerokiej reputacji w systemie Windows.</p>
-      <p>Samo ostrzeżenie nie oznacza, że aplikacja jest złośliwa, ale nie jest też dowodem jej bezpieczeństwa. Sprawdź źródło pliku i pobieraj SZOPERO wyłącznie z oficjalnego repozytorium.</p>
-      <a href="https://github.com/SzopikPraczekYt/SZOPERO/releases" target="_blank" rel="noopener noreferrer">Oficjalne wydania SZOPERO →</a>
-    </div>
-  </div>
-</section>
+    <section class="download-section">
+        <div class="download-content">
+            <span class="eyebrow">CZAS POZNAĆ SZOPERO</span>
+            <h2>Twoje aplikacje.<br><span>Twoje miejsce.</span></h2>
+            <p>Sprawdź SZOPERO i przekonaj się, jak może wyglądać Twoje centrum aplikacji.</p>
+            <a class="button button-light" href="https://github.com/SzopikPraczekYt/SZOPERO/releases" target="_blank" rel="noopener">
+                Pobierz SZOPERO <span>↗</span>
+            </a>
+            <small>Pobieraj aplikację wyłącznie z oficjalnego repozytorium projektu.</small>
+        </div>
+        <div class="download-decoration">S</div>
+    </section>
 </main>
 
-<footer>
-  <div class="footer-brand">
-    <img src="assets/logo.png" alt="">
-    <strong>SZOPERO</strong>
-  </div>
-  <span>Autorski projekt SzopikPraczekYT</span>
-  <a href="https://github.com/SzopikPraczekYt/SZOPERO" target="_blank" rel="noopener noreferrer">GitHub</a>
-  <small>© <span id="year"></span> SZOPERO</small>
+<footer class="footer">
+    <div class="footer-main">
+        <a href="#" class="brand footer-brand">
+            <img src="assets/logo.png" alt="">
+            <span>SZOPERO</span>
+        </a>
+        <p>Twoje centrum aplikacji.</p>
+        <div class="footer-links">
+            <a href="https://github.com/SzopikPraczekYt/SZOPERO" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.youtube.com/@szopikpraczekyt" target="_blank" rel="noopener">YouTube</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>© <span id="year"></span> SZOPERO</span>
+        <span>Projekt SzopikPraczekYT</span>
+    </div>
 </footer>
 
 <script src="script.js"></script>
 </body>
 </html>
-
-
-
-
-
-

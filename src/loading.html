@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SZOPERO — Uruchamianie gry</title>
+<title>SZOPERO — Uruchamianie pozycji</title>
 <style>
 *{box-sizing:border-box}
 :root{
@@ -157,7 +157,7 @@ footer{
 <header>
  <img class="logo" src="../assets/icons/logo.png" alt="SZOPERO">
  <div class="brand">SZOPERO</div>
- <div class="version">GAME LAUNCHER</div>
+ <div class="version">Launcher</div>
 </header>
 
 <section class="content">
@@ -165,10 +165,10 @@ footer{
   <img class="cover" id="gameCover" src="../assets/icons/logo.png" alt="">
  </div>
  <div class="info">
-  <div class="tag">PRZYGOTOWYWANIE GRY</div>
+  <div class="tag">PRZYGOTOWYWANIE</div>
   <h1 id="gameName">Ładowanie...</h1>
   <div class="description" id="description">
-   Przygotowujemy grę do uruchomienia.
+   Przygotowujemy wybraną pozycję do uruchomienia.
   </div>
  </div>
 </section>
@@ -205,11 +205,56 @@ const games={
   name:"Szopik Breaker",
   description:"Rozbijaj klocki, zbieraj bonusy i przechodź kolejne poziomy.",
   image:"assets/games/szopik-breaker.png"
+ },
+ "hexgl":{
+  name:"HexGL",
+  description:"Wskocz do futurystycznego wyścigu i sprawdź swoje umiejętności!",
+  image:"assets/games/playkovo-hexgl.webp"
+ },
+ "trains-io":{
+  name:"Trains.io",
+  description:"Wyrusz w świat kolejowej rywalizacji!",
+  image:"assets/games/playkovo-trains-io.webp"
+ },
+ "snakecraft":{
+  name:"SnakeCraft",
+  description:"Rozwijaj swojego węża i odkrywaj świat gry!",
+  image:"assets/games/playkovo-snakecraft.webp"
+ },
+ "hexa-spin":{
+  name:"Hexa Spin",
+  description:"Sprawdź refleks i obracaj się w odpowiednim momencie!",
+  image:"assets/games/playkovo-hexa-spin.webp"
+ },
+ "twisty-io":{
+  name:"Twisty.io",
+  description:"Wciągająca zręcznościowa rozgrywka!",
+  image:"assets/games/playkovo-twisty-io.webp"
+ },
+ "state-clash":{
+  name:"State Clash: Conquer the Map",
+  description:"Przejmuj terytoria i zdobywaj kolejne obszary mapy!",
+  image:"assets/games/playkovo-state-clash.webp"
+ },
+ "land-grab-3d":{
+  name:"Land Grab 3D",
+  description:"Zdobywaj teren i rozwijaj swoje terytorium!",
+  image:"assets/games/playkovo-land-grab-3d.webp"
+ },
+ "radius-raid":{
+  name:"Radius Raid",
+  description:"Sprawdź refleks w dynamicznej grze zręcznościowej!",
+  image:"assets/games/playkovo-radius-raid.webp"
+ },
+ "13-seconds":{
+  name:"13 Seconds",
+  description:"Masz tylko chwilę na reakcję. Sprawdź swoje umiejętności!",
+  image:"assets/games/playkovo-13-seconds.webp"
  }
 };
 const game=games[id]||{
- name:"Nieznana gra",
- description:"Przygotowujemy grę do uruchomienia.",
+ name:"Nieznana pozycja",
+ description:"Przygotowujemy wybraną pozycję do uruchomienia.",
  image:"assets/games/szopik-clicker.png"
 };
 document.getElementById("gameName").textContent=game.name;
@@ -222,12 +267,12 @@ window.setProgress=function(value){
  const n=Math.max(0,Math.min(100,value));
  document.getElementById("bar").style.width=n+"%";
  document.getElementById("percent").textContent=n+"%";
- let message="Przygotowujemy pliki gry...";
+ let message="Przygotowujemy pliki...";
  let footer="URUCHAMIANIE";
- if(n>=30)message="Wczytujemy zasoby gry...";
+ if(n>=30)message="Wczytujemy zasoby...";
  if(n>=65)message="Kończymy przygotowania...";
  if(n>=100){
-  message="Gra jest gotowa!";
+  message="Pozycja jest gotowa!";
   footer="GOTOWE";
  }
  document.getElementById("status").textContent=message;
@@ -236,4 +281,3 @@ window.setProgress=function(value){
 </script>
 </body>
 </html>
-

@@ -1,0 +1,926 @@
+/* ==================================
+   SZOPERO - ACCOUNT DESIGN
+================================== */
+
+#account .section-heading {
+  margin-bottom: 22px;
+}
+
+#account .account-panel {
+  position: relative;
+  overflow: hidden;
+  max-width: 650px;
+  margin: 24px auto;
+  padding: 38px;
+  box-sizing: border-box;
+  border: 1px solid rgba(120, 140, 255, .22);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 90% 0%, rgba(91, 103, 255, .22), transparent 45%),
+    linear-gradient(145deg, #171d35, #101426 75%);
+  color: #f4f6ff;
+  box-shadow: 0 22px 65px rgba(0, 0, 0, .28);
+}
+
+#account .account-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 38px;
+  width: 90px;
+  height: 3px;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(90deg, #7585ff, #b18aff);
+}
+
+#account-logged-out,
+#account-logged-in {
+  position: relative;
+  z-index: 1;
+}
+
+#account-logged-out h2,
+#account-logged-in h2 {
+  margin: 0 0 10px;
+  color: #fff;
+  font-size: 29px;
+  letter-spacing: -.8px;
+}
+
+#account-logged-out > p {
+  margin-bottom: 28px;
+  color: #aab3d0;
+}
+
+#account .account-panel label {
+  display: block;
+  margin: 19px 0 8px;
+  color: #dce2ff;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+#account .account-panel input {
+  width: 100%;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  border: 1px solid rgba(160, 174, 220, .22);
+  border-radius: 12px;
+  outline: none;
+  background: rgba(5, 10, 28, .55);
+  color: #fff;
+  font: inherit;
+  transition: .2s ease;
+}
+
+#account .account-panel input::placeholder {
+  color: #7883a5;
+}
+
+#account .account-panel input:focus {
+  border-color: #8792ff;
+  box-shadow: 0 0 0 3px rgba(120, 133, 255, .15);
+}
+
+#account .account-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 27px;
+}
+
+#account .account-actions button,
+#account-logout {
+  min-height: 46px;
+  padding: 0 23px;
+  border: 0;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+}
+
+#account .account-actions button:hover,
+#account-logout:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+
+#account .account-actions .primary {
+  background: linear-gradient(110deg, #697cff, #9274ff);
+  color: white;
+  box-shadow: 0 7px 22px rgba(105, 124, 255, .25);
+}
+
+#account .account-actions .small-primary,
+#account-logout {
+  border: 1px solid rgba(155, 169, 255, .28);
+  background: rgba(117, 132, 255, .12);
+  color: #dce1ff;
+}
+
+#account .tag {
+  display: inline-flex;
+  margin-bottom: 18px;
+  padding: 7px 12px;
+  border: 1px solid rgba(91, 220, 165, .3);
+  border-radius: 30px;
+  background: rgba(91, 220, 165, .1);
+  color: #75e8b3;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+#account-user-email {
+  display: inline-block;
+  max-width: 100%;
+  margin: 10px 0 24px;
+  overflow-wrap: anywhere;
+  color: #b8c2e5;
+  font-size: 15px;
+}
+
+#account-logout {
+  display: block;
+}
+
+#account-message {
+  position: relative;
+  z-index: 1;
+  min-height: 20px;
+  margin: 23px 0 0;
+  color: #aab8e8;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+#account [hidden] {
+  display: none !important;
+}
+
+@media (max-width: 650px) {
+  #account .account-panel {
+    padding: 27px 21px;
+    border-radius: 19px;
+  }
+
+  #account .account-actions {
+    flex-direction: column;
+  }
+
+  #account .account-actions button {
+    width: 100%;
+  }
+}
+
+/* SZOPERO ACCOUNT MODAL */
+.account-modal[hidden] { display: none !important; }
+
+.account-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+}
+
+.account-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 6, 18, .78);
+  backdrop-filter: blur(12px);
+}
+
+.account-modal-card {
+  position: relative;
+  z-index: 1;
+  width: min(440px, 100%);
+  box-sizing: border-box;
+  padding: 38px 32px 30px;
+  border: 1px solid rgba(140, 153, 255, .3);
+  border-radius: 25px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(105, 124, 255, .2), transparent 55%),
+    linear-gradient(145deg, #1a203a, #101426);
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 30px 100px rgba(0,0,0,.55);
+  animation: accountModalIn .25s ease-out;
+}
+
+@keyframes accountModalIn {
+  from { opacity: 0; transform: translateY(14px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.account-modal-close {
+  position: absolute;
+  top: 13px;
+  right: 16px;
+  border: 0;
+  background: transparent;
+  color: #aab4d6;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+.account-modal-icon {
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 20px;
+  border: 1px solid rgba(135, 150, 255, .3);
+  border-radius: 21px;
+  background: rgba(119, 135, 255, .13);
+  color: #aeb8ff;
+  font-size: 31px;
+}
+
+.account-modal-label {
+  color: #8998ff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.account-modal-card h2 {
+  margin: 13px 0 10px;
+  font-size: 25px;
+}
+
+.account-modal-card p {
+  margin: 0 0 24px;
+  color: #adb7d5;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.account-modal-action,
+.account-resend {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 9px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #697cff, #9274ff);
+  color: #fff;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.account-resend {
+  border: 1px solid rgba(155,169,255,.3);
+  background: rgba(117,132,255,.12);
+  color: #dce1ff;
+}
+
+.account-resend:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+/* TOPBAR ACCOUNT MENU */
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.account-dropdown {
+  position: relative;
+  z-index: 100;
+}
+
+.account-dropdown-trigger {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid rgba(145, 157, 255, .25);
+  border-radius: 13px;
+  background: rgba(105, 124, 255, .10);
+  color: #e8ebff;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.account-dropdown-trigger:hover {
+  border-color: rgba(145, 157, 255, .6);
+  background: rgba(105, 124, 255, .2);
+}
+
+.account-avatar {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 9px;
+  background: rgba(145, 157, 255, .2);
+  color: #b7c0ff;
+}
+
+.account-dropdown-arrow {
+  color: #929dc4;
+}
+
+.account-dropdown-menu[hidden] {
+  display: none !important;
+}
+
+.account-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 260px;
+  padding: 13px;
+  border: 1px solid rgba(145, 157, 255, .25);
+  border-radius: 16px;
+  background: #171d32;
+  color: #eef0ff;
+  box-shadow: 0 18px 50px rgba(0,0,0,.4);
+  animation: accountModalIn .18s ease-out;
+}
+
+.account-dropdown-heading {
+  padding: 7px 9px;
+  color: #8998ff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.account-dropdown-email {
+  padding: 8px 9px;
+  overflow-wrap: anywhere;
+  color: #e5e9ff;
+  font-size: 13px;
+}
+
+.account-dropdown-status {
+  padding: 4px 9px 12px;
+  color: #9da8c8;
+  font-size: 12px;
+}
+
+.account-dropdown-status.is-online {
+  color: #71e5ad;
+}
+
+.account-dropdown-menu button {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  padding: 11px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(255,255,255,.05);
+  color: #e5e9ff;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: .18s ease;
+}
+
+.account-dropdown-menu button:hover {
+  background: rgba(130,145,255,.17);
+}
+
+.account-dropdown-menu .account-dropdown-logout {
+  margin-top: 12px;
+  border: 1px solid rgba(255,100,115,.22);
+  background: rgba(255,80,95,.09);
+  color: #ff9ba5;
+}
+
+.account-dropdown-menu .account-dropdown-logout:hover {
+  background: rgba(255,80,95,.19);
+}
+
+@media (max-width: 650px) {
+  .topbar-actions {
+    gap: 7px;
+  }
+
+  .account-dropdown-trigger {
+    padding: 0 9px;
+  }
+
+  .account-dropdown-menu {
+    width: min(260px, calc(100vw - 35px));
+  }
+}
+
+/* =========================================
+   SZOPERO ID — MODERN ACCOUNT EXPERIENCE
+========================================= */
+
+.topbar-actions {
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.account-dropdown { position:relative; z-index:200; }
+
+.account-dropdown-trigger {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-height:50px;
+  padding:6px 13px 6px 7px;
+  border:1px solid rgba(151,139,255,.25);
+  border-radius:15px;
+  background:linear-gradient(145deg,rgba(115,94,230,.16),rgba(40,39,70,.55));
+  color:#fff;
+  cursor:pointer;
+  transition:.2s ease;
+}
+
+.account-dropdown-trigger:hover {
+  border-color:#9180ff;
+  background:rgba(120,100,255,.2);
+  transform:translateY(-1px);
+}
+
+.account-avatar,.profile-avatar,.account-logo {
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  border-radius:13px;
+  background:linear-gradient(135deg,#8270ff,#5546c8);
+  color:white;
+  font-weight:900;
+}
+
+.account-avatar { width:35px;height:35px;font-size:16px; }
+.account-trigger-text { display:flex;flex-direction:column;text-align:left;gap:3px; }
+.account-trigger-text strong { font-size:12px; }
+.account-trigger-text small { font-size:10px;color:#a8afd0; }
+.account-dropdown-arrow { color:#a99cff;font-size:17px; }
+
+.account-dropdown-menu {
+  position:absolute;
+  right:0;
+  top:calc(100% + 11px);
+  width:275px;
+  padding:12px;
+  border:1px solid rgba(151,139,255,.25);
+  border-radius:18px;
+  background:linear-gradient(145deg,#20233c,#14182a);
+  box-shadow:0 20px 60px rgba(0,0,0,.45);
+  animation:szIdIn .18s ease-out;
+}
+
+.account-dropdown-menu[hidden] { display:none!important; }
+
+.dropdown-user {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:8px;
+}
+
+.account-avatar.large { width:43px;height:43px; }
+.dropdown-user div { display:flex;flex-direction:column;gap:4px;min-width:0; }
+.dropdown-user strong { font-size:13px; }
+.dropdown-user small { color:#9da8c8;font-size:11px;overflow-wrap:anywhere; }
+
+.dropdown-divider {
+  height:1px;
+  margin:10px 0;
+  background:rgba(255,255,255,.08);
+}
+
+.account-dropdown-menu button {
+  display:block;
+  width:100%;
+  padding:12px;
+  margin-top:4px;
+  border:0;
+  border-radius:10px;
+  background:transparent;
+  color:#e7e9ff;
+  text-align:left;
+  font:inherit;
+  font-size:13px;
+  cursor:pointer;
+  transition:.18s;
+}
+
+.account-dropdown-menu button:hover { background:rgba(135,120,255,.15); }
+.account-dropdown-menu .account-dropdown-logout { color:#ff9da8; }
+.account-dropdown-menu .account-dropdown-logout:hover { background:rgba(255,90,110,.12); }
+
+#account .account-panel {
+  max-width:790px;
+  margin:25px auto;
+  padding:35px;
+  border:1px solid rgba(145,130,255,.2);
+  border-radius:25px;
+  background:
+    radial-gradient(ellipse at 85% 0%,rgba(113,91,255,.17),transparent 42%),
+    linear-gradient(145deg,#191e35,#111526);
+  box-shadow:0 20px 65px rgba(0,0,0,.23);
+  color:#f4f4ff;
+}
+
+.account-welcome { text-align:center;padding:5px 10px 25px; }
+.account-logo {
+  width:65px;height:65px;margin:0 auto 17px;
+  font-size:28px;border-radius:20px;
+  box-shadow:0 8px 30px rgba(110,90,255,.3);
+}
+
+.account-eyebrow {
+  color:#a69aff;
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:2px;
+}
+
+.account-welcome h2 {
+  margin:12px 0 8px;
+  font-size:31px;
+  letter-spacing:-1px;
+}
+
+.account-welcome p {
+  max-width:440px;
+  margin:0 auto;
+  color:#aab3d0;
+  font-size:14px;
+  line-height:1.7;
+}
+
+.account-form { max-width:470px;margin:auto; }
+.account-form label {
+  display:block;margin:17px 0 8px;
+  color:#dce1ff;font-size:12px;font-weight:700;
+}
+
+.account-form input {
+  width:100%;height:49px;box-sizing:border-box;
+  padding:0 15px;border:1px solid rgba(158,165,220,.2);
+  border-radius:12px;background:#0d1224;color:white;
+  font:inherit;outline:none;transition:.2s;
+}
+
+.account-form input:focus {
+  border-color:#8b7bff;
+  box-shadow:0 0 0 3px rgba(125,105,255,.13);
+}
+
+.account-actions { display:flex;gap:11px;margin-top:24px; }
+.account-actions button {
+  flex:1;min-height:48px;border-radius:12px;
+  font:inherit;font-weight:750;cursor:pointer;transition:.2s;
+}
+
+.account-login-button {
+  border:0;background:linear-gradient(110deg,#7464ed,#9b75ff);
+  color:white;box-shadow:0 8px 22px rgba(112,91,235,.22);
+}
+
+.account-register-button {
+  border:1px solid rgba(157,143,255,.4);
+  background:rgba(125,108,255,.1);color:#e6e1ff;
+}
+
+.account-actions button:hover { transform:translateY(-2px);filter:brightness(1.12); }
+.account-hint { text-align:center;color:#818bab;font-size:11px;margin-top:16px; }
+
+.profile-header { display:flex;align-items:center;gap:20px;padding:8px 0 27px; }
+.profile-avatar { width:78px;height:78px;border-radius:23px;font-size:30px; }
+.profile-main h2 { margin:6px 0;font-size:27px; }
+.profile-main p { margin:5px 0;color:#aab4d4;font-size:13px;overflow-wrap:anywhere; }
+.profile-status { color:#6ee4a7;font-size:11px;font-weight:750; }
+
+.profile-stats { display:grid;grid-template-columns:repeat(3,1fr);gap:12px; }
+.profile-stat {
+  display:flex;flex-direction:column;gap:6px;
+  padding:17px;border:1px solid rgba(145,150,210,.12);
+  border-radius:15px;background:rgba(255,255,255,.035);
+}
+.profile-stat span { color:#a697ff;font-size:20px; }
+.profile-stat strong { font-size:24px; }
+.profile-stat small { color:#929dbd;font-size:11px; }
+
+.profile-section { margin-top:28px; }
+.profile-section h3 { margin-bottom:13px;font-size:16px; }
+.profile-feature {
+  display:flex;align-items:center;gap:13px;
+  padding:14px;margin-top:8px;border-radius:12px;
+  background:rgba(255,255,255,.035);
+}
+.profile-feature > span { color:#a99aff;font-size:21px; }
+.profile-feature div { display:flex;flex-direction:column;gap:4px; }
+.profile-feature strong { font-size:13px; }
+.profile-feature small { color:#929dbd;font-size:11px; }
+
+.account-logout-main {
+  margin-top:24px;padding:12px 20px;
+  border:1px solid rgba(255,100,120,.25);
+  border-radius:11px;background:rgba(255,80,100,.09);
+  color:#ff9da8;font-weight:750;cursor:pointer;
+}
+
+.account-logout-main:hover { background:rgba(255,80,100,.17); }
+
+#account-message { min-height:18px;margin-top:18px;font-size:12px; }
+
+@keyframes szIdIn {
+  from { opacity:0;transform:translateY(7px); }
+  to { opacity:1;transform:translateY(0); }
+}
+
+@media(max-width:650px) {
+  #account .account-panel { padding:23px 17px; }
+  .account-actions { flex-direction:column; }
+  .profile-stats { grid-template-columns:1fr; }
+  .profile-header { align-items:flex-start; }
+  .account-trigger-text { display:none; }
+}
+
+/* SZOPERO — poprawka menu konta */
+.topbar {
+  position: relative;
+  z-index: 500;
+  overflow: visible !important;
+}
+
+.topbar-actions {
+  position: relative;
+  z-index: 501;
+  overflow: visible !important;
+}
+
+.account-dropdown {
+  position: relative;
+  z-index: 502;
+}
+
+.account-dropdown-menu {
+  position: absolute;
+  z-index: 9999;
+  top: calc(100% + 10px);
+  right: 0;
+  max-height: 75vh;
+  overflow-y: auto;
+}
+
+.account-dropdown-menu[hidden] {
+  display: none !important;
+}
+
+/* =========================================
+   SZOPERO ID — PREMIUM TOPBAR
+========================================= */
+
+.topbar {
+  position: relative;
+  z-index: 500;
+  overflow: visible !important;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  position: relative;
+  z-index: 501;
+  overflow: visible !important;
+}
+
+.account-dropdown {
+  position: relative;
+  z-index: 999;
+}
+
+/* Przycisk SZOPERO ID */
+.account-dropdown-trigger {
+  min-height: 52px;
+  padding: 6px 15px 6px 8px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: 1px solid rgba(145, 130, 255, .30);
+  border-radius: 16px;
+  background:
+    linear-gradient(135deg, rgba(125, 105, 255, .19), rgba(48, 48, 85, .55));
+  color: #fff;
+  box-shadow: 0 5px 22px rgba(0, 0, 0, .15);
+  transition: .22s ease;
+}
+
+.account-dropdown-trigger:hover {
+  border-color: rgba(165, 150, 255, .75);
+  background: linear-gradient(135deg, rgba(125, 105, 255, .29), rgba(65, 58, 110, .7));
+  box-shadow: 0 7px 25px rgba(105, 85, 230, .17);
+  transform: translateY(-2px);
+}
+
+.account-avatar {
+  width: 37px;
+  height: 37px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #927cff, #5946ce);
+  color: white;
+  font-size: 16px;
+  font-weight: 900;
+  box-shadow: 0 4px 13px rgba(100, 80, 230, .3);
+}
+
+.account-trigger-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+}
+
+.account-trigger-text strong {
+  font-size: 12px;
+  letter-spacing: .5px;
+}
+
+.account-trigger-text small {
+  color: #a9afd0;
+  font-size: 10px;
+}
+
+.account-dropdown-arrow {
+  margin-left: 5px;
+  color: #b6aaff;
+  font-size: 18px;
+  transition: transform .2s ease;
+}
+
+/* Rozwijane menu */
+.account-dropdown-menu {
+  position: absolute;
+  z-index: 9999;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 285px;
+  padding: 14px;
+  border: 1px solid rgba(151, 139, 255, .27);
+  border-radius: 19px;
+  background: linear-gradient(145deg, #222642, #121629);
+  color: #f4f3ff;
+  box-shadow: 0 22px 65px rgba(0, 0, 0, .48);
+  animation: szIdPremiumIn .2s ease-out;
+}
+
+.account-dropdown-menu[hidden] {
+  display: none !important;
+}
+
+.dropdown-user {
+  padding: 9px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.account-avatar.large {
+  width: 45px;
+  height: 45px;
+  border-radius: 14px;
+}
+
+.dropdown-user div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.dropdown-user strong {
+  font-size: 13px;
+}
+
+.dropdown-user small {
+  color: #a4accd;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.dropdown-divider {
+  height: 1px;
+  margin: 10px 0;
+  background: rgba(255, 255, 255, .09);
+}
+
+/* Tylko logowanie i wylogowanie */
+#account-dropdown-profile,
+#account-dropdown-library,
+#account-dropdown-settings {
+  display: none !important;
+}
+
+.account-dropdown-menu button {
+  width: 100%;
+  min-height: 43px;
+  margin-top: 5px;
+  padding: 11px 13px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .045);
+  color: #e9eaff;
+  text-align: left;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: .18s ease;
+}
+
+.account-dropdown-menu button:hover {
+  background: rgba(135, 120, 255, .17);
+  border-color: rgba(145, 130, 255, .2);
+}
+
+.account-dropdown-menu #account-dropdown-login {
+  color: #c7bcff;
+  background: rgba(125, 105, 255, .13);
+}
+
+.account-dropdown-menu .account-dropdown-logout {
+  color: #ffabb4;
+  background: rgba(255, 85, 105, .09);
+}
+
+.account-dropdown-menu .account-dropdown-logout:hover {
+  background: rgba(255, 85, 105, .17);
+}
+
+/* Animacja */
+@keyframes szIdPremiumIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Drobne ekrany */
+@media (max-width: 650px) {
+  .account-dropdown-trigger {
+    padding-right: 10px;
+  }
+
+  .account-trigger-text {
+    display: flex;
+  }
+
+  .account-dropdown-menu {
+    width: min(285px, calc(100vw - 30px));
+  }
+}
+
+
+/* SZOPERO ID — WYRAŹNY GRADIENT */
+.account-dropdown-trigger {
+  background: linear-gradient(115deg, #6748e8 0%, #8655e9 48%, #426ee8 100%) !important;
+  border: 1px solid #a994ff !important;
+  box-shadow: 0 5px 22px rgba(111, 77, 255, .45) !important;
+  color: #fff !important;
+}
+
+.account-dropdown-trigger:hover {
+  background: linear-gradient(115deg, #795cf5 0%, #a16aff 48%, #5487ff 100%) !important;
+  box-shadow: 0 7px 30px rgba(125, 91, 255, .65) !important;
+  transform: translateY(-2px);
+}
+
+.account-dropdown-trigger .account-avatar {
+  background: linear-gradient(135deg, #ffffff, #d9d0ff) !important;
+  color: #6748d9 !important;
+  box-shadow: 0 3px 12px rgba(0,0,0,.2);
+}
+
+.account-trigger-text small,
+.account-dropdown-arrow {
+  color: #eeeaff !important;
+}
+
+.account-dropdown-menu {
+  background: linear-gradient(145deg, #30245f 0%, #1c2854 55%, #14203d 100%) !important;
+  border: 1px solid #8874ff !important;
+  box-shadow: 0 15px 45px rgba(72, 49, 180, .45) !important;
+}
+
+
+/* Naprawa ukrywania przycisków menu */
+.account-dropdown-menu button[hidden] {
+  display: none !important;
+}

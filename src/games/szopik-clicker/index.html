@@ -8,13 +8,47 @@
 </head>
 <body>
 <main class="game">
-  <div class="top"><span>SZOPERO ORIGINAL</span><span>GRA 001</span></div>
-  <h1>Szopik Klikacz</h1>
-  <p class="subtitle">Klikaj szopika i zbieraj łapki!</p>
-  <div class="score"><small>TWOJE ŁAPKI</small><strong id="score">0</strong></div>
-  <button id="raccoon" class="raccoon" aria-label="Kliknij szopika">🦝</button>
-  <p class="hint" id="hint">Kliknij szopika, aby zdobyć łapkę!</p>
-  <div class="bottom"><span>Rekord: <b id="best">0</b></span><button id="reset">Zresetuj wynik</button></div>
+  <header class="top">
+    <div class="brand">
+      <span class="brand-icon">🦝</span>
+      <span>SZOPERO<small>NEON ARCADE</small></span>
+    </div>
+    <span class="game-number">GRA 001</span>
+  </header>
+
+  <section class="intro">
+    <div class="eyebrow">NEONOWA GRA SZOPERO</div>
+    <h1>Szopik <span>Klikacz</span></h1>
+    <p>Klikaj logo SZOPERO i zdobywaj łapki!</p>
+  </section>
+
+  <section class="play-area">
+    <div class="score-card">
+      <span>TWOJE ŁAPKI</span>
+      <strong id="score">0</strong>
+      <small>+1 ŁAPKA ZA KLIKNIĘCIE</small>
+    </div>
+
+    <div class="raccoon-wrap">
+      <div id="clickEffect" class="click-effect"></div>
+      <button id="raccoon" class="raccoon" aria-label="Kliknij logo SZOPERO">
+        <img src="../../../assets/icons/logo.png" alt="Logo SZOPERO">
+      </button>
+    </div>
+
+    <p id="hint" class="hint">Kliknij logo SZOPERO, aby zdobyć łapkę!</p>
+
+    <div class="stats">
+      <div><span>REKORD</span><b id="best">0</b></div>
+      <div><span>ŁĄCZNIE ZDOBYTE</span><b id="total">0</b></div>
+      <div><span>KLIKNIĘCIA</span><b id="clicks">0</b></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>Postęp zapisuje się automatycznie</span>
+    <button id="reset">Zresetuj wynik</button>
+  </footer>
 </main>
 <script src="game.js"></script>
 </body>

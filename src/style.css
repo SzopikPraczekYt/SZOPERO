@@ -437,3 +437,253 @@ body {
 }
 
 
+
+/* ZAKŁADKI BIBLIOTEKI */
+.library-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0;
+}
+
+.library-tab {
+  padding: 11px 22px;
+  border: 1px solid #dedee8;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #333344;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.library-tab:hover {
+  border-color: #70d6a5;
+  background: #f2fff8;
+}
+
+.library-tab.active {
+  background: #70d6a5;
+  border-color: #70d6a5;
+  color: #173b2b;
+}
+
+.library-panel {
+  display: none;
+}
+
+.library-panel.active {
+  display: block;
+}
+
+/* ZAKŁADKI BIBLIOTEKI */
+.library-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0;
+}
+
+.library-tab {
+  padding: 11px 22px;
+  border: 1px solid #dedee8;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #333344;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.library-tab:hover {
+  border-color: #70d6a5;
+  background: #f2fff8;
+}
+
+.library-tab.active {
+  background: #70d6a5;
+  border-color: #70d6a5;
+  color: #173b2b;
+}
+
+.library-panel {
+  display: none;
+}
+
+.library-panel.active {
+  display: block;
+}
+
+
+/* ==========================================
+   ULUBIONE GRY AUTORA SZOPERO
+   ========================================== */
+
+.games-grid .game-card.favorite-hexgl {
+  border: 3px solid #00a9a0;
+  box-shadow: 0 5px 22px rgba(0,169,160,0.18);
+}
+
+.games-grid .game-card.favorite-hexgl:hover {
+  box-shadow: 0 12px 30px rgba(0,169,160,0.28);
+}
+
+.games-grid .game-card.favorite-geometry {
+  border: 3px solid #8965e8;
+  box-shadow: 0 5px 22px rgba(137,101,232,0.18);
+}
+
+.games-grid .game-card.favorite-geometry:hover {
+  box-shadow: 0 12px 30px rgba(137,101,232,0.28);
+}
+
+.games-grid .game-card.favorite-clicker {
+  border: 3px solid #36b879;
+  box-shadow: 0 5px 22px rgba(54,184,121,0.18);
+}
+
+.games-grid .game-card.favorite-clicker:hover {
+  box-shadow: 0 12px 30px rgba(54,184,121,0.28);
+}
+
+
+/* AUTOR APLIKACJI POLECA */
+.game-card.author-recommends {
+    position: relative;
+    border: 2px solid #d6a72c;
+    background: linear-gradient(
+        145deg,
+        rgba(255, 224, 130, 0.18),
+        rgba(255, 193, 55, 0.07)
+    );
+    box-shadow: 0 0 12px rgba(214, 167, 44, 0.16);
+}
+
+.game-card.author-recommends::before {
+    content: "★ AUTOR APLIKACJI POLECA";
+    display: block;
+    width: fit-content;
+    margin: 10px 10px 0;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: #d6a72c;
+    color: #241b08;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.game-card.author-recommends:hover {
+    border-color: #f0c64e;
+    box-shadow: 0 0 18px rgba(214, 167, 44, 0.3);
+}
+
+/* SEKCJE BIBLIOTEKI SZOPERO */
+.game-library-section {
+    display: block;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.game-section-title {
+    margin: 0 0 18px;
+    font-size: 20px;
+    font-weight: 800;
+    color: #20283a;
+}
+
+.game-library-section .games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 18px;
+    width: 100%;
+}
+
+.game-library-section .game-card {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.recommended-section .game-section-title {
+    color: #b88716;
+}
+
+.other-games-section .game-section-title {
+    color: #20283a;
+}
+/* ==========================================
+   SZOPERO - LOSOWANIE GRY
+   ========================================== */
+
+.random-game-panel {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 30px 0;
+  padding: 28px;
+  border: 1px solid rgba(120, 110, 180, .2);
+  border-radius: 20px;
+  background: linear-gradient(125deg, rgba(113, 83, 190, .13), rgba(54, 184, 121, .08));
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .07);
+}
+
+.random-game-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 76px;
+  width: 76px;
+  height: 76px;
+  border-radius: 18px;
+  background: rgba(130, 105, 220, .16);
+  font-size: 38px;
+}
+
+.random-game-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.random-game-content h2 {
+  margin: 8px 0;
+}
+
+.random-game-content p {
+  margin: 0 0 14px;
+}
+
+.random-game-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#random-game-name {
+  display: block;
+  margin-top: 12px;
+  font-size: 17px;
+}
+
+#random-game-launch[hidden] {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .random-game-panel {
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px;
+  }
+
+  .random-game-icon {
+    flex-basis: 48px;
+    width: 48px;
+    height: 48px;
+    font-size: 27px;
+  }
+}
+
+@import url('account.css');

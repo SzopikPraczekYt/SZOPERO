@@ -9,6 +9,12 @@ contextBridge.exposeInMainWorld("szopero", {
   onUpdateStatus: (callback) => {
     ipcRenderer.on("update-status", (_event, data) => callback(data));
   },
-  openLink: (url) => ipcRenderer.invoke("open-link", url)
+  openLink: (url) => ipcRenderer.invoke("open-link", url),
+  auth: {
+    getSession: () => ipcRenderer.invoke("auth:get-session"),
+    login: (email, password) => ipcRenderer.invoke("auth:login", email, password),
+    register: (email, password) => ipcRenderer.invoke("auth:register", email, password),
+    resendConfirmation: (email) => ipcRenderer.invoke("auth:resend-confirmation", email),
+    logout: () => ipcRenderer.invoke("auth:logout")
+  }
 });
-

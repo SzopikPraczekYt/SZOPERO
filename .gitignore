@@ -21,3 +21,13 @@ backup-2.0.3-przed-poprawkami/
 # Lokalne kopie robocze
 *.before-covers
 *.backup*
+
+# Archiwa i kopie robocze
+BACKUP_ARCHIWUM/
+backup-*/
+recovery-*/
+*.before-*
+*.debug-backup
+*.orig
+
+szopero-strona/style-przed-redesignem.css

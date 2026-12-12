@@ -10,6 +10,7 @@ const path = require("path");
 const fs = require("fs");
 const https = require("https");
 const { autoUpdater } = require("electron-updater");
+const supabaseAuth = require("./src/supabase-auth.cjs");
 
 let launcher;
 let updatePromptOpen = false;
@@ -36,6 +37,42 @@ const games = {
   "szopik-breaker": {
     name: "Szopik Breaker",
     file: path.join(__dirname, "src", "games", "szopik-breaker", "index.html")
+  },
+  "hexgl": {
+    name: "HexGL",
+    url: "https://playkovo.com/embed/hexgl"
+  },
+  "trains-io": {
+    name: "Trains.io",
+    url: "https://playkovo.com/embed/trains-io"
+  },
+  "snakecraft": {
+    name: "SnakeCraft",
+    url: "https://playkovo.com/embed/snakecraft"
+  },
+  "hexa-spin": {
+    name: "Hexa Spin",
+    url: "https://playkovo.com/embed/hexa-spin"
+  },
+  "twisty-io": {
+    name: "Twisty.io",
+    url: "https://playkovo.com/embed/twisty-io"
+  },
+  "state-clash": {
+    name: "State Clash: Conquer the Map",
+    url: "https://playkovo.com/embed/state-clash-conquer-the-map"
+  },
+  "land-grab-3d": {
+    name: "Land Grab 3D",
+    url: "https://playkovo.com/embed/land-grab-3d"
+  },
+  "radius-raid": {
+    name: "Radius Raid",
+    url: "https://playkovo.com/embed/radius-raid"
+  },
+  "13-seconds": {
+    name: "13 Seconds",
+    url: "https://playkovo.com/embed/13-seconds"
   }
 };
 
@@ -201,6 +238,69 @@ ipcMain.handle("open-game", (_event, id) => {
 });
 
 ipcMain.handle("get-version", () => app.getVersion());
+
+ipcMain.handle("auth:get-session", async () => {
+  try {
+    return await supabaseAuth.getSession();
+  } catch (error) {
+    return { loggedIn: false, error: error.message };
+  }
+});
+
+ipcMain.handle("auth:login", async (_event, email, password) => {
+  try {
+    if (typeof email !== "string" || typeof password !== "string") {
+      throw new Error("Nieprawidłowe dane logowania.");
+    }
+    if (email.length > 254 || password.length > 128) {
+      throw new Error("Dane logowania są za długie.");
+    }
+    return await supabaseAuth.login(email.trim(), password);
+  } catch (error) {
+    return { success: false, error: error.message };
+  }
+});
+
+ipcMain.handle("auth:register", async (_event, email, password) => {
+  try {
+    if (typeof email !== "string" || typeof password !== "string") {
+      throw new Error("Nieprawidłowe dane rejestracji.");
+    }
+    if (email.length > 254 || password.length > 128 || password.length < 6) {
+      throw new Error("Sprawdź adres e-mail i hasło (minimum 6 znaków).");
+    }
+    return await supabaseAuth.register(email.trim(), password);
+  } catch (error) {
+    return { success: false, error: error.message };
+  }
+});
+
+ipcMain.handle("auth:resend-confirmation", async (_event, email) => {
+  try {
+    if (typeof email !== "string" || !email.includes("@")) {
+      throw new Error("Nieprawidłowy adres e-mail.");
+    }
+    return await supabaseAuth.resendConfirmation(email.trim());
+  } catch (error) {
+    return { success: false, error: error.message };
+  }
+});
+ipcMain.handle("auth:logout", async () => {
+  try {
+    const result = await supabaseAuth.logout();
+
+    if (result && result.success) {
+      setTimeout(() => {
+        app.relaunch();
+        app.exit(0);
+      }, 800);
+    }
+
+    return result;
+  } catch (error) {
+    return { success: false, error: error.message };
+  }
+});
 
 function sendUpdateStatus(data) {
   BrowserWindow.getAllWindows().forEach((win) => {
@@ -423,7 +523,8 @@ function updaterSupported() {
     return false;
   }
 
-  return true;
+  const updateConfig = path.join(process.resourcesPath, "app-update.yml");
+  return fs.existsSync(updateConfig);
 }
 
 ipcMain.handle("check-updates", async () => {
@@ -437,7 +538,7 @@ ipcMain.handle("check-updates", async () => {
   if (!updaterSupported()) {
     return {
       started: false,
-      error: "Automatyczne aktualizacje wymagają wersji instalacyjnej SZOPERO."
+      error: "Ta instalacja SZOPERO nie obsługuje automatycznych aktualizacji."
     };
   }
 
@@ -538,11 +639,3 @@ app.on("activate", () => {
     createLauncher();
   }
 });
-
-
-
-
-
-
-
-

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Szopero — Instalator</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#0b1220;color:#f3f7fb;
+ font-family:Segoe UI,Arial,sans-serif;
+ min-height:100vh;display:grid;place-items:center;
+ padding:25px
+}
+.app{
+ width:min(780px,100%);background:#111c2e;
+ border:1px solid #26364d;border-radius:25px;
+ overflow:hidden;box-shadow:0 25px 80px #0008
+}
+header{
+ padding:23px 30px;display:flex;align-items:center;
+ gap:15px;border-bottom:1px solid #26364d
+}
+.logo{width:52px;height:52px;border-radius:15px;
+ background:#1c3040;display:grid;place-items:center;overflow:hidden}
+.logo img{width:42px;height:42px;object-fit:contain}
+.brand{font-size:21px;font-weight:750;letter-spacing:.5px}
+.version{color:#91a4b9;font-size:12px;margin-top:4px}
+main{padding:38px 42px;min-height:390px}
+.screen{display:none}
+.screen.active{display:block}
+.eyebrow{color:#70d6a5;font-size:12px;font-weight:700;letter-spacing:2px}
+h1{font-size:32px;margin:12px 0}
+p{color:#aab9cb;line-height:1.7}
+.info{
+ background:#17263a;border:1px solid #2b4058;
+ border-radius:16px;padding:18px;margin:25px 0
+}
+.info strong{color:#e9f5ef}
+.field{display:flex;gap:10px;margin-top:20px}
+input{
+ flex:1;min-width:0;background:#0b1627;color:white;
+ border:1px solid #344961;border-radius:12px;padding:14px;
+ font-size:14px
+}
+button{
+ border:0;border-radius:12px;padding:14px 21px;
+ font-weight:700;font-size:14px;cursor:pointer;
+ transition:.2s
+}
+button:hover{transform:translateY(-1px);filter:brightness(1.1)}
+.primary{background:#70d6a5;color:#092016}
+.secondary{background:#23364c;color:#e5edf5}
+footer{
+ padding:20px 30px;border-top:1px solid #26364d;
+ display:flex;align-items:center;justify-content:space-between;gap:15px
+}
+.footer-note{color:#71869d;font-size:12px}
+.actions{display:flex;gap:10px}
+.progress{height:7px;background:#24364b;border-radius:10px;margin-top:25px;overflow:hidden}
+.progress span{display:block;width:0;height:100%;background:#70d6a5;transition:width .3s}
+.status{color:#70d6a5;font-size:13px;margin-top:14px}
+.big-icon{font-size:55px;margin:15px 0}
+@media(max-width:600px){
+ main{padding:28px 22px}
+ header{padding:18px 22px}
+ footer{padding:18px 22px;align-items:flex-start;flex-direction:column}
+ h1{font-size:26px}
+ .field{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="logo"><img src="assets/logo.ico" alt="Szopero"></div>
+ <div>
+  <div class="brand">SZOPERO</div>
+  <div class="version">INSTALATOR • WERSJA 3.0.0</div>
+ </div>
+</header>
+
+<main>
+ <section class="screen active" id="welcome">
+  <div class="eyebrow">WITAMY W INSTALATORZE</div>
+  <h1>Zainstaluj Szopero.</h1>
+  <p>Za chwilę przygotujemy aplikację Szopero na Twoim komputerze. Cały proces przeprowadzisz w kilku prostych krokach.</p>
+  <div class="info">
+   <strong>Szopero 3.0.0</strong>
+   <p style="margin-bottom:0">Nowa generacja aplikacji od SzopikPraczekYT.</p>
+  </div>
+ </section>
+
+ <section class="screen" id="location">
+  <div class="eyebrow">KROK 1 Z 2</div>
+  <h1>Przygotuj instalację.</h1>
+  <p>Wybierz folder, w którym chcesz zainstalować Szopero.</p>
+  <div class="field">
+   <input id="folder" value="C:\Program Files\Szopero" readonly>
+   <button class="secondary" id="browse">Przeglądaj</button>
+  </div>
+  <p style="font-size:12px">Domyślna lokalizacja instalacji Windows.</p>
+ </section>
+
+ <section class="screen" id="installing">
+  <div class="eyebrow">INSTALACJA</div>
+  <h1>Przygotowujemy Szopero.</h1>
+  <p>Uruchamiamy instalator Windows. Poczekaj na zakończenie procesu.</p>
+  <div class="progress"><span id="bar"></span></div>
+  <div class="status" id="status">Uruchamianie instalatora Windows...</div>
+ </section>
+
+ <section class="screen" id="finished">
+  <div class="eyebrow">GOTOWE</div>
+  <div class="big-icon">✓</div>
+  <h1>Szopero jest gotowe!</h1>
+  <p>Instalacja została zakończona. Możesz już zamknąć instalator.</p>
+ </section>
+
+ <section class="screen" id="error">
+  <div class="eyebrow">WYSTĄPIŁ PROBLEM</div>
+  <h1>Nie udało się zainstalować.</h1>
+  <p id="errorText">Wystąpił nieznany błąd.</p>
+ </section>
+</main>
+
+<footer>
+ <div class="footer-note">SzopikPraczekYT • Szopero 3.0.0</div>
+ <div class="actions">
+  <button class="secondary" id="back" style="display:none">Wstecz</button>
+  <button class="primary" id="next">Rozpocznij</button>
+ </div>
+</footer>
+</div>
+
+<script>
+let step=0;
+const screens=["welcome","location","installing","finished","error"];
+const next=document.getElementById("next");
+const back=document.getElementById("back");
+
+function show(name){
+ screens.forEach(id=>document.getElementById(id).classList.toggle("active",id===name));
+}
+function update(){
+ back.style.display=step===1?"block":"none";
+ next.textContent=step===0?"Rozpocznij":step===1?"Zainstaluj":"Zamknij";
+ next.style.display=step===2?"none":"block";
+}
+document.getElementById("browse").onclick=async()=>{
+ const folder=await window.installer.chooseFolder();
+ if(folder)document.getElementById("folder").value=folder;
+};
+back.onclick=()=>{step=0;show("welcome");update()};
+next.onclick=async()=>{
+ if(step===0){step=1;show("location");update();return}
+ if(step===1){
+  step=2;show("installing");update();
+  try{
+   const result=await window.installer.install(document.getElementById("folder").value);
+   if(!result.success)throw new Error(result.error);
+  }catch(e){
+   document.getElementById("errorText").textContent=e.message;
+   step=4;show("error");update();
+  }
+  return;
+ }
+ window.installer.close();
+};
+window.installer.onFinished(()=>{
+ step=3;show("finished");update();
+});
+update();
+</script>
+</body>
+</html>

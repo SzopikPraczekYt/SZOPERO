@@ -1,25 +1,36 @@
+// Nawigacja SZOPERO
 const navButtons = document.querySelectorAll(".nav");
 const pages = document.querySelectorAll(".page");
 const pageTitle = document.getElementById("page-title");
 
 const titles = {
   home: "Strona główna",
-  games: "Moje gry",
+  games: "Biblioteka",
   updates: "Aktualizacje",
-  about: "O projekcie"
+
+  about: "O projekcie",
+  account: "Konto SZOPERO"
 };
 
 navButtons.forEach(button => {
   button.addEventListener("click", () => {
     const page = button.dataset.page;
+    const selectedPage = document.getElementById(page);
+
+    if (!selectedPage) return;
+
     navButtons.forEach(item => item.classList.remove("active"));
     pages.forEach(item => item.classList.remove("active-page"));
+
     button.classList.add("active");
-    document.getElementById(page).classList.add("active-page");
-    pageTitle.textContent = titles[page];
+    selectedPage.classList.add("active-page");
+
+    if (pageTitle) pageTitle.textContent = titles[page] || "";
+
+    const main = document.querySelector(".main");
+    if (main) main.scrollTo({ top: 0, behavior: "smooth" });
   });
 });
-
 document.addEventListener("click", event => {
   const button = event.target.closest("[data-launch]");
   if (button) window.szopero.openGame(button.dataset.launch);
@@ -49,61 +60,125 @@ async function loadGames() {
 
       container.innerHTML = "";
 
+      const recommendedIds = ["hexgl", "geometry-dash", "clicker", "szopik-breaker"];
+
+      const sortAlphabetically = list =>
+        [...list].sort((a, b) => a.name.localeCompare(b.name, "pl"));
+
+      function createHeading(title, className) {
+        const heading = document.createElement("h2");
+        heading.className = `game-section-title ${className}`;
+        heading.style.gridColumn = "1 / -1";
+        heading.textContent = title;
+        container.append(heading);
+      }
+
+      function createCards(list, recommended = false) {
+        sortAlphabetically(list).forEach(game => {
+          const card = document.createElement("article");
+          card.className = "game-card";
+
+          if (recommended) {
+            card.classList.add("author-recommends");
+          }
+
+          const art = document.createElement("div");
+          art.className = `game-art ${game.color || ""}`;
+
+          if (game.image) {
+            const cover = document.createElement("img");
+            cover.src = game.image;
+            cover.alt = game.name;
+            cover.className = "game-cover";
+            cover.onerror = () => {
+              art.textContent = game.icon || "🎮";
+            };
+            art.appendChild(cover);
+          } else {
+            art.textContent = game.icon || "🎮";
+          }
+
+          const info = document.createElement("div");
+          info.className = "game-info";
+
+          const tag = document.createElement("span");
+          tag.className = "tag";
+          tag.textContent = game.category;
+
+          const name = document.createElement("h3");
+          name.textContent = game.name;
+
+          const description = document.createElement("p");
+          description.textContent = game.description;
+
+          info.append(tag, name, description);
+
+          if (game.path) {
+            const play = document.createElement("button");
+            play.className = "small-primary";
+            play.textContent = "Uruchom";
+            play.dataset.launch = game.id;
+            info.append(play);
+          } else {
+            const soon = document.createElement("span");
+            soon.className = "game-soon";
+            soon.textContent = "Wkrótce";
+            info.append(soon);
+          }
+
+          card.append(art, info);
+          container.append(card);
+        });
+      }
+
       if (!filtered.length) {
         container.innerHTML = '<p class="empty-games">Nie znaleziono gier.</p>';
         return;
       }
 
-      filtered.forEach(game => {
-        const card = document.createElement("article");
-        card.className = "game-card";
+      if (category !== "Wszystkie") {
+        createCards(filtered);
+        return;
+      }
 
-        const art = document.createElement("div");
-        art.className = `game-art ${game.color || ""}`;
-        if (game.image) {
-          const cover = document.createElement("img");
-          cover.src = game.image;
-          cover.alt = game.name;
-          cover.className = "game-cover";
-          cover.onerror = () => {
-            art.textContent = game.icon || "🎮";
-          };
-          art.appendChild(cover);
-        } else {
-          art.textContent = game.icon || "🎮";
-        }
+      const recommended = filtered.filter(game =>
+        recommendedIds.includes(game.id)
+      );
 
-        const info = document.createElement("div");
-        info.className = "game-info";
+      const applications = filtered.filter(game =>
+        ["aplikacje", "aplikacja"].includes(game.category.toLowerCase())
+      );
 
-        const tag = document.createElement("span");
-        tag.className = "tag";
-        tag.textContent = game.category;
+      const tools = filtered.filter(game =>
+        ["narzędzia", "narzedzia", "narzędzie", "narzedzie"]
+          .includes(game.category.toLowerCase())
+      );
 
-        const name = document.createElement("h3");
-        name.textContent = game.name;
+      const otherGames = filtered.filter(game =>
+        !recommendedIds.includes(game.id) &&
+        !applications.includes(game) &&
+        !tools.includes(game)
+      );
 
-        const description = document.createElement("p");
-        description.textContent = game.description;
+      if (recommended.length) {
+        createHeading("★ AUTOR APLIKACJI POLECA", "recommended-title");
+        createCards(recommended, true);
+      }
 
-        info.append(tag, name, description);
+      if (otherGames.length) {
+        createHeading("POZOSTAŁE GRY", "other-title");
+        createCards(otherGames);
+      }
 
-        if (game.path) {
-          const play = document.createElement("button");
-          play.className = "small-primary";
-          play.textContent = "Uruchom grę";
-          play.dataset.launch = game.id;
-          info.append(play);
-        } else {
-          const soon = document.createElement("span");
-          soon.className = "game-soon";
-          soon.textContent = "Wkrótce";
-          info.append(soon);
-        }
+      if (applications.length) {
+        createHeading("APLIKACJE", "applications-title");
+        createCards(applications);
+      }
 
-        card.append(art, info);
-        container.append(card);
-      });
+      if (tools.length) {
+        createHeading("NARZĘDZIA", "tools-title");
+        createCards(tools);
+      }
     }
 
     const searchInput = document.getElementById("game-search");
@@ -134,6 +209,51 @@ async function loadGames() {
 }
 
 loadGames();
+
+// SZOPERO RANDOM GAME
+(async () => {
+  const randomButton = document.getElementById("random-game-button");
+  const launchButton = document.getElementById("random-game-launch");
+  const nameElement = document.getElementById("random-game-name");
+  const descriptionElement = document.getElementById("random-game-description");
+
+  if (!randomButton || !launchButton || !nameElement || !descriptionElement) return;
+
+  let availableGames = [];
+  let previousGameId = null;
+
+  try {
+    const response = await fetch("games/games.json");
+    if (!response.ok) throw new Error("Nie udało się pobrać biblioteki.");
+
+    const games = await response.json();
+    availableGames = games.filter(game => game.path);
+
+    if (!availableGames.length) throw new Error("Brak dostępnych gier.");
+
+  } catch (error) {
+    randomButton.disabled = true;
+    descriptionElement.textContent = "Nie udało się wczytać gier.";
+    console.error("Losowanie gry:", error);
+    return;
+  }
+
+  randomButton.addEventListener("click", () => {
+    let choices = availableGames.filter(game => game.id !== previousGameId);
+
+    if (!choices.length) choices = availableGames;
+
+    const game = choices[Math.floor(Math.random() * choices.length)];
+    previousGameId = game.id;
+
+    nameElement.textContent = game.icon ? `${game.icon} ${game.name}` : game.name;
+    descriptionElement.textContent = game.description;
+    launchButton.dataset.launch = game.id;
+    launchButton.hidden = false;
+
+    randomButton.textContent = "Losuj ponownie";
+  });
+})();
 
 (async () => {
   try {
@@ -393,5 +513,73 @@ loadReleaseNotes();
 
 
 
+
+
+
+
+
+// Zakładki Biblioteki
+document.querySelectorAll(".library-tab").forEach(button => {
+  button.addEventListener("click", () => {
+    const tab = button.dataset.libraryTab;
+
+    document.querySelectorAll(".library-tab").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    document.querySelectorAll(".library-panel").forEach(panel => {
+      panel.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    const selectedPanel = document.querySelector(
+      `[data-library-panel="${tab}"]`
+    );
+
+    if (selectedPanel) selectedPanel.classList.add("active");
+  });
+});
+
+// Zakładki Biblioteki
+document.querySelectorAll(".library-tab").forEach(button => {
+  button.addEventListener("click", () => {
+    const tab = button.dataset.libraryTab;
+
+    document.querySelectorAll(".library-tab").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    document.querySelectorAll(".library-panel").forEach(panel => {
+      panel.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    const selectedPanel = document.querySelector(
+      `[data-library-panel="${tab}"]`
+    );
+
+    if (selectedPanel) selectedPanel.classList.add("active");
+  });
+});
+
+// Automatyczna nazwa aplikacji z numerem wersji
+(async () => {
+  try {
+    const version = await window.szopero.getVersion();
+    const appName = `SZOPERO-${version}`;
+
+    document.title = appName;
+
+    const sidebarName = document.getElementById("app-name");
+    const aboutName = document.getElementById("about-app-name");
+
+    if (sidebarName) sidebarName.textContent = appName;
+    if (aboutName) aboutName.textContent = appName;
+  } catch (error) {
+    console.error("Nie udało się ustawić nazwy aplikacji:", error);
+  }
+})();
 
 
