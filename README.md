@@ -15,7 +15,7 @@ SZOPERO to aplikacja desktopowa na Windows, która rozwija się razem z projekte
 - Rozwijane możliwości aplikacji
 
 ## Pobieranie
-Najnowsze wydania znajdziesz w zakładce [**Releases**](https://github.com/SzopikPraczekYt/SZOPERO/releases).
+Najnowsze wydania znajdziesz w zakładce [**Releases**](https://github.com/SzopikPraczekYt/SZOPERO/releases/latest).
 
 ## Wersje archiwalne
 Starsze wersje SZOPERO znajdziesz w wydaniu [**Wersje archiwalne**](https://github.com/SzopikPraczekYt/SZOPERO/releases/tag/wersje-archiwalne).
