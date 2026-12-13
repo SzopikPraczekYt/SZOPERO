@@ -1,14 +1,25 @@
 # SZOPERO
 
-Launcher gier SzopikPraczekYT.
+**Oficjalny launcher SzopikPraczekYT**
 
-## Uruchomienie
-1. Zainstaluj Node.js LTS.
-2. W folderze projektu uruchom `npm install`.
-3. Uruchom `npm start`.
+SZOPERO to aplikacja desktopowa na Windows, która rozwija się razem z projektem SzopikPraczekYT.
 
-## Budowanie
-- `npm run dist` - przenośny plik EXE.
-- `npm run installer` - instalator Windows.
+## Aktualna wersja
+**3.1.0**
 
-Logo launchera: `assets/icons/logo.png`.
+## Funkcje
+- Wbudowane gry
+- SZOPERO ID
+- Nowoczesny interfejs
+- Własny instalator
+- Rozwijane możliwości aplikacji
+
+## Pobieranie
+Najnowsze wydania znajdziesz w zakładce [Releases](https://github.com/SzopikPraczekYt/SZOPERO/releases).
+
+## Wersje archiwalne
+Starsze wersje SZOPERO znajdziesz w wydaniu **Wersje archiwalne**.
+
+---
+
+Projekt tworzony przez **SzopikPraczekYT**.
